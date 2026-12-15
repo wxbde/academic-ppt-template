@@ -1,0 +1,154 @@
+{
+  "case_id": "mock-paper-case-01",
+  "talk_goal": "让评审认可方法 X 的改进幅度有证据支撑，并清楚其适用边界",
+  "audience": "review",
+  "audience_profile": "熟悉该领域、关注数字与对照、会质疑样本量与结论强度",
+  "title": "A Minimal Example Paper",
+  "duration_seconds": 600,
+  "qa_reserve_seconds": 120,
+  "max_slides": 6,
+  "source_refs": [
+    {"path": "paper.md", "role": "paper"}
+  ],
+  "spine": {
+    "research_question": "How much does method X improve metric Y over baseline?",
+    "method": "Run method X in three steps and compare against baseline on metric Y.",
+    "results": ["Method X achieves 12.3 +/- 0.4 percent on metric Y."],
+    "limitations": ["The sample size is small."]
+  },
+  "slides": [
+    {
+      "index": 1,
+      "title": "A Minimal Example Paper",
+      "claim": "Method X improves metric Y by 12.3 percent over baseline.",
+      "claim_type": "stated_conclusion",
+      "evidence_strength": "moderate",
+      "points": ["A small benchmark demonstrating the paper-to-PPT skill."],
+      "figures": [],
+      "evidence": [
+        {"section": "Abstract", "figure_or_table": null, "page": 1,
+         "quote": "We show that method X improves metric Y by 12.3 percent over baseline.",
+         "role": "support"}
+      ],
+      "notes": "开场先给一句结论：方法 X 比基线提升 12.3%。然后说这个结论的依据在结果页。",
+      "transition": "先看这个问题为什么值得做。",
+      "time_seconds": 60,
+      "qa": ["这个 12.3% 的误差是多少？"],
+      "backup_for": null
+    },
+    {
+      "index": 2,
+      "title": "Problem",
+      "claim": "Existing approaches fail on condition Z.",
+      "claim_type": "context",
+      "evidence_strength": "moderate",
+      "points": ["Condition Z is the gap this work targets."],
+      "figures": [],
+      "evidence": [
+        {"section": "1 Introduction", "figure_or_table": null, "page": 1,
+         "quote": "The problem is that existing approaches fail on condition Z.",
+         "role": "support"}
+      ],
+      "notes": "点出缺口：现有方法在条件 Z 上失效。这一页不需要展开，评委已知背景。",
+      "transition": "我们的做法是方法 X，分三步。",
+      "time_seconds": 60,
+      "qa": [],
+      "backup_for": null
+    },
+    {
+      "index": 3,
+      "title": "Method",
+      "claim": "Method X runs in three steps.",
+      "claim_type": "context",
+      "evidence_strength": "moderate",
+      "points": ["Step one: collect data.", "Steps two and three follow."],
+      "figures": [],
+      "evidence": [
+        {"section": "2 Method", "figure_or_table": null, "page": 1,
+         "quote": "We run method X in three steps.",
+         "role": "support"},
+        {"section": "2.1 Step one", "figure_or_table": null, "page": 1,
+         "quote": "Collect data.",
+         "role": "support"}
+      ],
+      "notes": "讲清三步骤中关键的是一步：数据采集。其余两步是被验证过的常规操作。",
+      "transition": "关键结果是这个 12.3%。",
+      "time_seconds": 75,
+      "qa": [],
+      "backup_for": null
+    },
+    {
+      "index": 4,
+      "title": "Main result",
+      "claim": "Method X achieves 12.3 +/- 0.4 percent on metric Y.",
+      "claim_type": "measurement",
+      "evidence_strength": "strong",
+      "points": ["Fig. 1 shows the main result.", "Table 1 lists the ablations."],
+      "figures": [{"id": "Fig. 1", "page": 1, "caption": "Main result", "image_path": null}],
+      "table": {"header": ["Metric", "Value"],
+                "rows": [["Metric Y improvement", "12.3 +/- 0.4 %"]]},
+      "evidence": [
+        {"section": "3 Results", "figure_or_table": "Fig. 1", "page": 1,
+         "quote": "Method X achieves 12.3 +/- 0.4 percent.",
+         "role": "support"},
+        {"section": "3 Results", "figure_or_table": "Table 1", "page": 1,
+         "quote": "Table 1 lists the ablations.",
+         "role": "support"}
+      ],
+      "notes": "指着 Fig. 1：12.3% 是主结果，误差 0.4 个百分点。Table 1 是消融，支撑这不是运气。",
+      "transition": "这个结论有边界，主动说明。",
+      "time_seconds": 90,
+      "qa": ["误差是怎么算的？", "消融里哪个因素贡献最大？"],
+      "backup_for": null
+    },
+    {
+      "index": 5,
+      "title": "Limitations",
+      "claim": "The sample size is small.",
+      "claim_type": "inference",
+      "evidence_strength": "moderate",
+      "points": ["Results should be read as preliminary."],
+      "figures": [],
+      "evidence": [
+        {"section": "4 Discussion", "figure_or_table": null, "page": 1,
+         "quote": "Limitations include the small sample size.",
+         "role": "support"}
+      ],
+      "notes": "主动声明：样本量小，结论是初步的。这比等评委指出更稳妥。",
+      "transition": "回到开头的问题，给结论。",
+      "time_seconds": 60,
+      "qa": [],
+      "backup_for": null
+    },
+    {
+      "index": 6,
+      "title": "Conclusion",
+      "claim": "Method X is better on condition Z.",
+      "claim_type": "stated_conclusion",
+      "evidence_strength": "moderate",
+      "points": ["12.3 +/- 0.4 percent improvement on metric Y."],
+      "figures": [],
+      "evidence": [
+        {"section": "5 Conclusion", "figure_or_table": null, "page": 1,
+         "quote": "Method X is better on condition Z.",
+         "role": "support"}
+      ],
+      "notes": "收束：方法 X 在条件 Z 上更好，改进 12.3%，但样本量小，属初步结论。",
+      "transition": "谢谢，欢迎提问。",
+      "time_seconds": 60,
+      "qa": [],
+      "backup_for": null
+    }
+  ],
+  "backup_slides": [],
+  "qa_prep": [
+    {"question": "为什么是方法 X 而不是别的机制？", "answer": ["X 分三步，关键在数据采集"], "locator": {"section": "2 Method", "page": 1}, "slide": 3},
+    {"question": "样本量是否足够支撑 12.3%？", "answer": ["样本量小，结论为初步"], "locator": {"section": "4 Discussion", "page": 1}, "slide": 5},
+    {"question": "有没有和 baseline 对照？", "answer": ["与基线比较提升 12.3%"], "locator": {"section": "Abstract", "page": 1}, "slide": 1},
+    {"question": "这个结论的适用边界在哪？", "answer": ["仅在条件 Z 上验证"], "locator": {"section": "5 Conclusion", "page": 1}, "slide": 6}
+  ],
+  "omissions": [
+    {"item": "2.1 Step one 之外的实现细节", "why": "评审类听众只讲关键选择", "disposition": "merged"},
+    {"item": "Ablation 细节表", "why": "细节挪到备用页", "disposition": "moved_to_backup"}
+  ]
+}

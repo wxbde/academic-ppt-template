@@ -1,0 +1,58 @@
+{
+  "__usage__": "复制本文件为 plan.json，把每个 PLACEHOLDER 值换成从源材料读到的真实内容。注意 audience、claim_type、evidence_strength、role、time_seconds 等给出的只是示例默认值，必须按 case.json 与源材料逐个重设（audience 先归一为 defense|group_meeting|review|collaborator|custom，映射见 references/audience-and-duration.md）。删除 __usage__ 后交给 validate_plan.py 校验。字段含义见 references/output-contract.md。",
+  "case_id": "PLACEHOLDER_case_id",
+  "talk_goal": "PLACEHOLDER_一句可检验目标",
+  "audience": "defense",
+  "audience_profile": "PLACEHOLDER_听众先验知识、关注点、最可能的质疑",
+  "title": "PLACEHOLDER_汇报标题",
+  "duration_seconds": 900,
+  "qa_reserve_seconds": 180,
+  "max_slides": 10,
+  "source_refs": [
+    {"path": "PLACEHOLDER_paper.pdf", "role": "paper"},
+    {"path": "PLACEHOLDER_template.pptx", "role": "template"}
+  ],
+  "spine": {
+    "research_question": "PLACEHOLDER_研究问题",
+    "method": "PLACEHOLDER_方法一句话",
+    "results": ["PLACEHOLDER_关键结果1", "PLACEHOLDER_关键结果2"],
+    "limitations": ["PLACEHOLDER_限制1", "PLACEHOLDER_限制2"]
+  },
+  "slides": [
+    {
+      "index": 1,
+      "title": "PLACEHOLDER_页标题",
+      "claim": "PLACEHOLDER_该页唯一主张（一句话）",
+      "claim_type": "measurement",
+      "evidence_strength": "strong",
+      "points": ["PLACEHOLDER_支撑要点1", "PLACEHOLDER_支撑要点2"],
+      "figures": [{"id": "Fig. 1", "page": 3, "kind": "reference", "caption": "PLACEHOLDER_图表说明（须逐字来自源材料，validate 会核对）", "image_path": "figures/fig1.png", "note": "kind=reference 引用原图（位图无法取数只能 reference）；kind=redraw 从数据表重绘，须带 data 或 chart_spec"}],
+      "table": {"header": ["PLACEHOLDER_列名1", "PLACEHOLDER_列名2"],
+                "rows": [["PLACEHOLDER_值1", "PLACEHOLDER_值2"]]},
+      "evidence": [
+        {"section": "PLACEHOLDER_小节号", "figure_or_table": "Fig. 1", "page": 3,
+         "quote": "PLACEHOLDER_逐字原文摘录", "role": "support"}
+      ],
+      "notes": "PLACEHOLDER_讲稿：说什么、指哪里、用多少秒",
+      "transition": "PLACEHOLDER_衔接下一句",
+      "time_seconds": 75,
+      "qa": ["PLACEHOLDER_该页可能被追问的问题"],
+      "backup_for": null
+    }
+  ],
+  "backup_slides": [],
+  "qa_prep": [
+    {"question": "PLACEHOLDER_追问1", "answer": ["PLACEHOLDER_要点"],
+     "locator": {"section": "PLACEHOLDER", "page": 1}, "slide": 1},
+    {"question": "PLACEHOLDER_追问2", "answer": ["PLACEHOLDER_要点"],
+     "locator": {"section": "PLACEHOLDER", "page": 1}, "slide": 1},
+    {"question": "PLACEHOLDER_追问3", "answer": ["PLACEHOLDER_要点"],
+     "locator": {"section": "PLACEHOLDER", "page": 1}, "slide": 1},
+    {"question": "PLACEHOLDER_追问4", "answer": ["PLACEHOLDER_要点"],
+     "locator": {"section": "PLACEHOLDER", "page": 1}, "slide": 1}
+  ],
+  "omissions": [
+    {"item": "PLACEHOLDER_砍掉的内容", "why": "PLACEHOLDER_为什么砍", "disposition": "dropped"},
+    {"item": "PLACEHOLDER_挪到备用页的内容", "why": "PLACEHOLDER_为什么挪", "disposition": "moved_to_backup"}
+  ]
+}

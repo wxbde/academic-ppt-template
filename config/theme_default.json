@@ -1,0 +1,21 @@
+{
+  "latin": "Liberation Sans",
+  "ea": "Noto Sans CJK SC",
+  "slide_size": {"width_in": 13.333, "height_in": 7.5},
+  "colors": {
+    "primary": "1F3864",
+    "accent": "2E74B5",
+    "text": "1A1A1A",
+    "muted": "595959",
+    "background": "FFFFFF"
+  },
+  "fonts": {
+    "title": {"size": 28, "bold": true, "color": "1F3864"},
+    "section": {"size": 36, "bold": true, "color": "FFFFFF"},
+    "subtitle": {"size": 16, "color": "595959"},
+    "body": {"size": 18, "color": "1A1A1A"},
+    "caption": {"size": 12, "color": "595959"}
+  },
+  "margins_in": {"left": 0.5, "right": 0.5, "top": 0.35, "bottom": 0.4},
+  "note": "Fonts are chosen to be present in a stock LibreOffice install (Liberation Sans) plus Noto Sans CJK SC for East Asian text; LibreOffice substitutes gracefully when a font is absent."
+}

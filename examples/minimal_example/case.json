@@ -1,0 +1,15 @@
+{
+  "case_id": "mock-paper-case-01",
+  "paper": "paper.md",
+  "audience": "review",
+  "duration_seconds": 600,
+  "qa_reserve_seconds": 120,
+  "max_slides": 6,
+  "language": "en",
+  "output_contract": {
+    "editable_presentation": {"type": "pptx", "required": true},
+    "speaker_notes": {"type": "md", "required": true},
+    "evidence_map": {"type": "json", "required": true},
+    "preview": {"type": "pdf", "required": true}
+  }
+}
