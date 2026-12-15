@@ -327,31 +327,46 @@ def adapt(source_path: str, template_path: str, out_path: str,
 def _slide_meta(deck_path: str) -> List[Dict[str, Any]]:
     from pptx import Presentation
     prs = Presentation(deck_path)
+    sw, sh = float(prs.slide_width), float(prs.slide_height)
     metas = []
     for i, s in enumerate(prs.slides, start=1):
         title_pos = None
         title_size = None
         body_size = None
-        layout_name = s.slide_layout.name
-        try:
-            for sh in s.shapes:
-                if not getattr(sh, "has_text_frame", False):
-                    continue
-                t = sh.text_frame.text.strip()
-                if not t:
-                    continue
-                try:
-                    if sh.placeholder_format.type in {1, 3}:
-                        title_pos = [getattr(sh, "left", None), getattr(sh, "top", None)]
-                        if sh.text_frame.paragraphs and sh.text_frame.paragraphs[0].runs:
-                            title_size = sh.text_frame.paragraphs[0].runs[0].font.size
-                except Exception:
-                    pass
-        except Exception:
-            pass
-        metas.append({"index": i, "layout": layout_name, "title_pos": title_pos,
-                      "title_size": str(title_size) if title_size else None,
-                      "body_size": str(body_size) if body_size else None})
+        footer = None
+        overflow = []
+        for shape in s.shapes:
+            # 边界溢出：任何形状超出页面（右/下越界或负坐标）
+            try:
+                if getattr(shape, "left", None) is not None:
+                    right = float(shape.left) + float(shape.width)
+                    bottom = float(shape.top) + float(shape.height)
+                    if right > sw + 2 or bottom > sh + 2 or float(shape.left) < -2 or float(shape.top) < -2:
+                        overflow.append(getattr(shape, "name", "") or str(shape.shape_id))
+            except Exception:
+                pass
+            if not getattr(shape, "has_text_frame", False):
+                continue
+            t = shape.text_frame.text.strip()
+            if not t:
+                continue
+            try:
+                pt = shape.placeholder_format.type
+                size = None
+                if shape.text_frame.paragraphs and shape.text_frame.paragraphs[0].runs:
+                    size = shape.text_frame.paragraphs[0].runs[0].font.size
+                if pt in {1, 3}:
+                    title_pos = [float(shape.left), float(shape.top)]
+                    title_size = int(size) if size is not None else None
+                elif pt in _PH_BODY:
+                    body_size = int(size) if size is not None else None
+                elif pt in _PH_FOOTER:
+                    footer = t
+            except Exception:
+                pass
+        metas.append({"index": i, "layout": s.slide_layout.name, "title_pos": title_pos,
+                      "title_size": title_size, "body_size": body_size,
+                      "footer": footer, "overflow": overflow})
     return metas
 
 
@@ -439,6 +454,34 @@ def verify(source_path: str, adapted_path: str, template_path: str) -> Dict[str,
     check("content_preserved", not missing,
           f"{len(adp_texts)} adapted texts, {len(missing)} not from source" if not missing
           else f"unexpected texts: {missing[:4]}")
+
+    # 6. 字体层级：标题字号 > 正文字号（有两者时），且标题字号跨内容页一致
+    hier_bad = []
+    for m in adp_meta:
+        if m["title_size"] is not None and m["body_size"] is not None and m["title_size"] <= m["body_size"]:
+            hier_bad.append(f"slide {m['index']}: title {m['title_size']} <= body {m['body_size']}")
+    t_sizes = [m["title_size"] for m in adp_meta[1:] if m["title_size"] is not None]
+    if t_sizes and len(set(t_sizes)) > 1:
+        hier_bad.append(f"title sizes differ: {sorted(set(t_sizes))}")
+    check("font_hierarchy_consistent", not hier_bad,
+          "title > body, title sizes uniform" if not hier_bad else "; ".join(hier_bad[:3]))
+
+    # 7. 标题位置一致：同一版式的页标题 left/top 一致（±容差）
+    pos_by_layout = {}
+    for m in adp_meta:
+        if m["title_pos"] is not None:
+            key = tuple(int(round(p / 9144.0)) for p in m["title_pos"])  # EMU -> 0.01 inch
+            pos_by_layout.setdefault(m["layout"], set()).add(key)
+    inconsistent = {lay: sorted(keys) for lay, keys in pos_by_layout.items() if len(keys) > 1}
+    check("title_position_consistent", not inconsistent,
+          "titles share one position per layout" if not inconsistent
+          else f"layout title-position drift: {list(inconsistent.items())[:3]}")
+
+    # 8. 文字不溢出：无形状超出页面边界
+    overflow = [(m["index"], m["overflow"]) for m in adp_meta if m["overflow"]]
+    check("text_within_bounds", not overflow,
+          "all shapes within slide bounds" if not overflow
+          else f"overflow: {[(i, o[:3]) for i, o in overflow][:3]}")
 
     fails = [c for c in checks if c["status"] == "fail"]
     return {"status": "fail" if fails else "pass", "checks": checks,

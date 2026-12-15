@@ -1,5 +1,14 @@
 # 变更记录
 
+## 2.5.0 (2026-12-15)
+
+补题面方向 2/3/5 的机器校验（版式约束/字体颜色/批量一致性此前只查版式名一致）：
+
+- **verify 新增三闸**：`font_hierarchy_consistent`（标题字号>正文字号，且标题字号跨内容页一致）、
+  `title_position_consistent`（同一版式的页标题 left/top 一致）、`text_within_bounds`（无形状超出页面边界）。
+- **template_adapter_test 5→8 项**：新增反例——正文字号>标题字号→font_hierarchy fail；
+  同版式标题位置漂移→title_position fail；文本框越界→text_within_bounds fail。
+
 ## 2.4.0 (2026-12-15)
 
 派生为「学术 PPT 模板与格式适配」技能（模板迁移链路），响应题面五个方向（模板套用/版式约束/字体颜色/图表适配/批量一致性）：

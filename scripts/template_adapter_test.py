@@ -172,6 +172,54 @@ def main():
     check("wrong_layout_detected", bool(tl) and tl["status"] == "fail",
           "status=%s" % (tl["status"] if tl else "missing"))
 
+    # 6. body font larger than title -> font_hierarchy_consistent fail
+    from pptx.util import Pt, Inches
+    badfont = Presentation()
+    s6 = badfont.slides.add_slide(badfont.slide_layouts[1])
+    if s6.shapes.title:
+        s6.shapes.title.text = "T"
+        if s6.shapes.title.text_frame.paragraphs[0].runs:
+            s6.shapes.title.text_frame.paragraphs[0].runs[0].font.size = Pt(10)
+    for ph in s6.placeholders:
+        if ph.placeholder_format.type in (2, 7):
+            ph.text_frame.text = "B"
+            if ph.text_frame.paragraphs[0].runs:
+                ph.text_frame.paragraphs[0].runs[0].font.size = Pt(40)
+    badfont_path = os.path.join(tmp, "badfont.pptx")
+    badfont.save(badfont_path)
+    v6 = ta.verify(src, badfont_path, tpl)
+    fh = next((c for c in v6["checks"] if c["name"] == "font_hierarchy_consistent"), None)
+    check("bad_font_hierarchy_detected", bool(fh) and fh["status"] == "fail",
+          "status=%s detail=%s" % (fh["status"] if fh else "missing", (fh["detail"][:50] if fh else "")))
+
+    # 7. title position differs across slides -> title_position_consistent fail
+    badpos = Presentation()
+    for k in range(2):
+        s7 = badpos.slides.add_slide(badpos.slide_layouts[1])
+        if s7.shapes.title:
+            s7.shapes.title.text = "TP%d" % k
+            s7.shapes.title.left = Inches(1 + k * 2)  # 不同 left
+    badpos_path = os.path.join(tmp, "badpos.pptx")
+    badpos.save(badpos_path)
+    v7 = ta.verify(src, badpos_path, tpl)
+    tp = next((c for c in v7["checks"] if c["name"] == "title_position_consistent"), None)
+    check("title_position_drift_detected", bool(tp) and tp["status"] == "fail",
+          "status=%s" % (tp["status"] if tp else "missing"))
+
+    # 8. text box overflows slide -> text_within_bounds fail
+    badov = Presentation()
+    s8 = badov.slides.add_slide(badov.slide_layouts[1])
+    if s8.shapes.title:
+        s8.shapes.title.text = "T"
+    tb = s8.shapes.add_textbox(Inches(11), Inches(1), Inches(4), Inches(1))  # 13.333 宽，11+4 越界
+    tb.text_frame.text = "OVERFLOW"
+    badov_path = os.path.join(tmp, "badov.pptx")
+    badov.save(badov_path)
+    v8 = ta.verify(src, badov_path, tpl)
+    tb_chk = next((c for c in v8["checks"] if c["name"] == "text_within_bounds"), None)
+    check("text_overflow_detected", bool(tb_chk) and tb_chk["status"] == "fail",
+          "status=%s" % (tb_chk["status"] if tb_chk else "missing"))
+
     result = {"name": "template_adapter_test", "checks": checks,
               "passed": checks - len(failures), "failed": len(failures),
               "failures": failures}
